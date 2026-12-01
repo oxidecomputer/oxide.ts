@@ -3,7 +3,6 @@
       http,
       type HttpHandler,
       HttpResponse,
-      type StrictResponse,
       type PathParams,
     } from "msw";
     import type { SnakeCasedPropertiesDeep as Snakify, Promisable } from "type-fest";
@@ -12,7 +11,7 @@
     import { snakeify } from "./util";
     import * as schema from "./validate";
 
-    type HandlerResult<T> = Json<T> | StrictResponse<Json<T>>;
+    type HandlerResult<T> = Json<T> | HttpResponse<Json<T>>;
     type StatusCode = number
     // For endpoints that respond with something other than JSON or a 204 (e.g.,
     // binary download, HEAD, redirect). The handler can return a Response to

@@ -1,6 +1,6 @@
 {
   "name": "@oxide/openapi-gen-ts",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "OpenAPI client generator used to generate Oxide TypeScript SDK",
   "keywords": [
     "OpenAPI client generator",
@@ -52,6 +52,14 @@
     "typescript": "^7.0.2",
     "vitest": "^4.1.9",
     "zod": "^4.4.3"
+  },
+  "peerDependencies": {
+    "msw": "^2.8.0 || ^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "msw": {
+      "optional": true
+    }
   },
   "tsdown": {
     "entry": [
