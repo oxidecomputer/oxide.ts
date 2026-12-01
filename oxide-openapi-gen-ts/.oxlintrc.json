@@ -70,7 +70,7 @@
     "no-useless-concat": "error",
     "no-extra-bind": "error",
 
-    // --- type-aware rules (run via `oxlint --type-aware`, needs oxlint-tsgolint) ---
+    // --- type-aware rules (run via `oxlint --type-aware`, needs tsrs) ---
     // These are @typescript-eslint's *-type-checked-only sets. The old eslint config
     // was not type-checked, so all of this is new enforcement. The no-unsafe-* family
     // (no-unsafe-call/member-access/assignment/argument/return/enum-comparison/unary-minus)
