@@ -7,11 +7,11 @@
  */
 
 import { test, expect, beforeAll, afterAll } from "vitest";
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
 import { type OpenAPIV3 } from "openapi-types";
 import { generateTestValidators } from "./test-util";
 
@@ -175,24 +175,28 @@ afterAll(() => {
 });
 
 test("generated code typechecks", () => {
-  const program = ts.createProgram([join(genDir, "validate.ts")], {
-    strict: true,
-    noEmit: true,
-    skipLibCheck: true,
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    lib: ["lib.es2022.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts"],
-    // the temp dir has no node_modules, so point bare imports at ours
-    paths: { "*": [join(__dirname, "../node_modules/*")] },
-  });
-  const errors = ts.getPreEmitDiagnostics(program).map((d) => {
-    const msg = ts.flattenDiagnosticMessageText(d.messageText, "\n");
-    if (!d.file || d.start === undefined) return msg;
-    const { line } = d.file.getLineAndCharacterOfPosition(d.start);
-    return `${d.file.fileName}:${line + 1}: ${msg}`;
-  });
-  expect(errors).toEqual([]);
+  // TypeScript 7 has no stable JS API, so run tsc itself
+  writeFileSync(
+    join(genDir, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        strict: true,
+        noEmit: true,
+        skipLibCheck: true,
+        target: "es2022",
+        module: "esnext",
+        moduleResolution: "bundler",
+        lib: ["es2022", "dom", "dom.iterable"],
+        // the temp dir has no node_modules, so point bare imports at ours
+        paths: { "*": [join(__dirname, "../node_modules/*")] },
+      },
+      files: ["validate.ts"],
+    }),
+  );
+  const tsc = join(__dirname, "../node_modules/.bin/tsc");
+  const result = spawnSync(tsc, ["--project", genDir], { encoding: "utf8" });
+  expect(result.stdout + result.stderr).toBe("");
+  expect(result.status).toBe(0);
 });
 
 test("self-referencing type parses recursively", () => {
