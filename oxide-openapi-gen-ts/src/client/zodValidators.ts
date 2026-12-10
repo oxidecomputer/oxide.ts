@@ -98,7 +98,7 @@ export async function generateZodValidators(
       const opName = snakeToPascal(conf.operationId);
       const params = conf.parameters;
       w(
-        `export const ${opName}Params = z.preprocess(processResponseBody, z.object({`,
+        `export const ${opName}Target = z.preprocess(processResponseBody, z.object({`,
       );
 
       w("  path: z.object({");

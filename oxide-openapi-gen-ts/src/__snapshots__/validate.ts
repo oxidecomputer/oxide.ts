@@ -4421,28 +4421,28 @@ export const VersionSortMode = z.preprocess(processResponseBody,z.enum(["version
  */
 export const NameSortMode = z.preprocess(processResponseBody,z.enum(["name_ascending"]))
 
-export const DeviceAuthRequestParams = z.preprocess(processResponseBody, z.object({
+export const DeviceAuthRequestTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const DeviceAuthConfirmParams = z.preprocess(processResponseBody, z.object({
+export const DeviceAuthConfirmTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const DeviceAccessTokenParams = z.preprocess(processResponseBody, z.object({
+export const DeviceAccessTokenTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const ProbeListParams = z.preprocess(processResponseBody, z.object({
+export const ProbeListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4453,7 +4453,7 @@ export const ProbeListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ProbeCreateParams = z.preprocess(processResponseBody, z.object({
+export const ProbeCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4461,16 +4461,7 @@ export const ProbeCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ProbeViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  probe: NameOrId,
-  }),
-  query: z.object({
-  project: NameOrId,
-  }),
-}))
-
-export const ProbeDeleteParams = z.preprocess(processResponseBody, z.object({
+export const ProbeViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   probe: NameOrId,
   }),
@@ -4479,7 +4470,16 @@ export const ProbeDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const LoginSamlParams = z.preprocess(processResponseBody, z.object({
+export const ProbeDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  probe: NameOrId,
+  }),
+  query: z.object({
+  project: NameOrId,
+  }),
+}))
+
+export const LoginSamlTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   providerName: Name,
   siloName: Name,
@@ -4488,7 +4488,7 @@ export const LoginSamlParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const AffinityGroupListParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4499,7 +4499,7 @@ export const AffinityGroupListParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const AffinityGroupCreateParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4507,7 +4507,7 @@ export const AffinityGroupCreateParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const AffinityGroupViewParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   }),
@@ -4516,7 +4516,7 @@ export const AffinityGroupViewParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const AffinityGroupUpdateParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   }),
@@ -4525,7 +4525,7 @@ export const AffinityGroupUpdateParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const AffinityGroupDeleteParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   }),
@@ -4534,7 +4534,7 @@ export const AffinityGroupDeleteParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const AffinityGroupMemberListParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupMemberListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   }),
@@ -4546,7 +4546,7 @@ export const AffinityGroupMemberListParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const AffinityGroupMemberInstanceViewParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupMemberInstanceViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   instance: NameOrId,
@@ -4556,7 +4556,7 @@ export const AffinityGroupMemberInstanceViewParams = z.preprocess(processRespons
   }),
 }))
 
-export const AffinityGroupMemberInstanceAddParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupMemberInstanceAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   instance: NameOrId,
@@ -4566,7 +4566,7 @@ export const AffinityGroupMemberInstanceAddParams = z.preprocess(processResponse
   }),
 }))
 
-export const AffinityGroupMemberInstanceDeleteParams = z.preprocess(processResponseBody, z.object({
+export const AffinityGroupMemberInstanceDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   affinityGroup: NameOrId,
   instance: NameOrId,
@@ -4576,7 +4576,7 @@ export const AffinityGroupMemberInstanceDeleteParams = z.preprocess(processRespo
   }),
 }))
 
-export const AlertClassListParams = z.preprocess(processResponseBody, z.object({
+export const AlertClassListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4586,7 +4586,7 @@ export const AlertClassListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const AlertReceiverListParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4596,7 +4596,7 @@ export const AlertReceiverListParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const AlertReceiverViewParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -4604,7 +4604,7 @@ export const AlertReceiverViewParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const AlertReceiverDeleteParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -4612,7 +4612,7 @@ export const AlertReceiverDeleteParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const AlertDeliveryListParams = z.preprocess(processResponseBody, z.object({
+export const AlertDeliveryListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -4626,7 +4626,7 @@ export const AlertDeliveryListParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const AlertReceiverProbeParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverProbeTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -4635,7 +4635,7 @@ export const AlertReceiverProbeParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const AlertReceiverSubscriptionAddParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverSubscriptionAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -4643,7 +4643,7 @@ export const AlertReceiverSubscriptionAddParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const AlertReceiverSubscriptionRemoveParams = z.preprocess(processResponseBody, z.object({
+export const AlertReceiverSubscriptionRemoveTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   subscription: AlertSubscription,
@@ -4652,7 +4652,7 @@ export const AlertReceiverSubscriptionRemoveParams = z.preprocess(processRespons
   }),
 }))
 
-export const AlertListParams = z.preprocess(processResponseBody, z.object({
+export const AlertListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4665,7 +4665,7 @@ export const AlertListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const AlertViewParams = z.preprocess(processResponseBody, z.object({
+export const AlertViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   alertId: z.uuid(),
   }),
@@ -4673,7 +4673,7 @@ export const AlertViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const AlertDeliveryResendParams = z.preprocess(processResponseBody, z.object({
+export const AlertDeliveryResendTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   alertId: z.uuid(),
   }),
@@ -4682,7 +4682,7 @@ export const AlertDeliveryResendParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const AntiAffinityGroupListParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4693,7 +4693,7 @@ export const AntiAffinityGroupListParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const AntiAffinityGroupCreateParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4701,7 +4701,7 @@ export const AntiAffinityGroupCreateParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const AntiAffinityGroupViewParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   }),
@@ -4710,7 +4710,7 @@ export const AntiAffinityGroupViewParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const AntiAffinityGroupUpdateParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   }),
@@ -4719,7 +4719,7 @@ export const AntiAffinityGroupUpdateParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const AntiAffinityGroupDeleteParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   }),
@@ -4728,7 +4728,7 @@ export const AntiAffinityGroupDeleteParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const AntiAffinityGroupMemberListParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupMemberListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   }),
@@ -4740,7 +4740,7 @@ export const AntiAffinityGroupMemberListParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const AntiAffinityGroupMemberInstanceViewParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupMemberInstanceViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   instance: NameOrId,
@@ -4750,7 +4750,7 @@ export const AntiAffinityGroupMemberInstanceViewParams = z.preprocess(processRes
   }),
 }))
 
-export const AntiAffinityGroupMemberInstanceAddParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupMemberInstanceAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   instance: NameOrId,
@@ -4760,7 +4760,7 @@ export const AntiAffinityGroupMemberInstanceAddParams = z.preprocess(processResp
   }),
 }))
 
-export const AntiAffinityGroupMemberInstanceDeleteParams = z.preprocess(processResponseBody, z.object({
+export const AntiAffinityGroupMemberInstanceDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   antiAffinityGroup: NameOrId,
   instance: NameOrId,
@@ -4770,21 +4770,21 @@ export const AntiAffinityGroupMemberInstanceDeleteParams = z.preprocess(processR
   }),
 }))
 
-export const AuthSettingsViewParams = z.preprocess(processResponseBody, z.object({
+export const AuthSettingsViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const AuthSettingsUpdateParams = z.preprocess(processResponseBody, z.object({
+export const AuthSettingsUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const CertificateListParams = z.preprocess(processResponseBody, z.object({
+export const CertificateListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4794,14 +4794,14 @@ export const CertificateListParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const CertificateCreateParams = z.preprocess(processResponseBody, z.object({
+export const CertificateCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const CertificateViewParams = z.preprocess(processResponseBody, z.object({
+export const CertificateViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   certificate: NameOrId,
   }),
@@ -4809,7 +4809,7 @@ export const CertificateViewParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const CertificateDeleteParams = z.preprocess(processResponseBody, z.object({
+export const CertificateDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   certificate: NameOrId,
   }),
@@ -4817,7 +4817,7 @@ export const CertificateDeleteParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const DiskListParams = z.preprocess(processResponseBody, z.object({
+export const DiskListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4828,7 +4828,7 @@ export const DiskListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const DiskCreateParams = z.preprocess(processResponseBody, z.object({
+export const DiskCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4836,7 +4836,7 @@ export const DiskCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const DiskViewParams = z.preprocess(processResponseBody, z.object({
+export const DiskViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4845,7 +4845,7 @@ export const DiskViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const DiskDeleteParams = z.preprocess(processResponseBody, z.object({
+export const DiskDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4854,7 +4854,7 @@ export const DiskDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const DiskBulkWriteImportParams = z.preprocess(processResponseBody, z.object({
+export const DiskBulkWriteImportTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4863,7 +4863,7 @@ export const DiskBulkWriteImportParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const DiskBulkWriteImportStartParams = z.preprocess(processResponseBody, z.object({
+export const DiskBulkWriteImportStartTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4872,7 +4872,7 @@ export const DiskBulkWriteImportStartParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const DiskBulkWriteImportStopParams = z.preprocess(processResponseBody, z.object({
+export const DiskBulkWriteImportStopTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4881,7 +4881,7 @@ export const DiskBulkWriteImportStopParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const DiskFinalizeImportParams = z.preprocess(processResponseBody, z.object({
+export const DiskFinalizeImportTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   disk: NameOrId,
   }),
@@ -4890,7 +4890,7 @@ export const DiskFinalizeImportParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const ExternalSubnetListParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4901,7 +4901,7 @@ export const ExternalSubnetListParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const ExternalSubnetCreateParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4909,7 +4909,7 @@ export const ExternalSubnetCreateParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const ExternalSubnetViewParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   externalSubnet: NameOrId,
   }),
@@ -4918,7 +4918,7 @@ export const ExternalSubnetViewParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const ExternalSubnetUpdateParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   externalSubnet: NameOrId,
   }),
@@ -4927,7 +4927,7 @@ export const ExternalSubnetUpdateParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const ExternalSubnetDeleteParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   externalSubnet: NameOrId,
   }),
@@ -4936,7 +4936,7 @@ export const ExternalSubnetDeleteParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const ExternalSubnetAttachParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetAttachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   externalSubnet: NameOrId,
   }),
@@ -4945,7 +4945,7 @@ export const ExternalSubnetAttachParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const ExternalSubnetDetachParams = z.preprocess(processResponseBody, z.object({
+export const ExternalSubnetDetachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   externalSubnet: NameOrId,
   }),
@@ -4954,7 +4954,7 @@ export const ExternalSubnetDetachParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const FloatingIpListParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4965,7 +4965,7 @@ export const FloatingIpListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const FloatingIpCreateParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -4973,7 +4973,7 @@ export const FloatingIpCreateParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const FloatingIpViewParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   floatingIp: NameOrId,
   }),
@@ -4982,7 +4982,7 @@ export const FloatingIpViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const FloatingIpUpdateParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   floatingIp: NameOrId,
   }),
@@ -4991,7 +4991,7 @@ export const FloatingIpUpdateParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const FloatingIpDeleteParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   floatingIp: NameOrId,
   }),
@@ -5000,7 +5000,7 @@ export const FloatingIpDeleteParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const FloatingIpAttachParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpAttachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   floatingIp: NameOrId,
   }),
@@ -5009,7 +5009,7 @@ export const FloatingIpAttachParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const FloatingIpDetachParams = z.preprocess(processResponseBody, z.object({
+export const FloatingIpDetachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   floatingIp: NameOrId,
   }),
@@ -5018,7 +5018,7 @@ export const FloatingIpDetachParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const GroupListParams = z.preprocess(processResponseBody, z.object({
+export const GroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5028,7 +5028,7 @@ export const GroupListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const GroupViewParams = z.preprocess(processResponseBody, z.object({
+export const GroupViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   groupId: z.uuid(),
   }),
@@ -5036,7 +5036,7 @@ export const GroupViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ImageListParams = z.preprocess(processResponseBody, z.object({
+export const ImageListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5047,7 +5047,7 @@ export const ImageListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ImageCreateParams = z.preprocess(processResponseBody, z.object({
+export const ImageCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5055,16 +5055,7 @@ export const ImageCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ImageViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  image: NameOrId,
-  }),
-  query: z.object({
-  project: NameOrId.optional(),
-  }),
-}))
-
-export const ImageDeleteParams = z.preprocess(processResponseBody, z.object({
+export const ImageViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   image: NameOrId,
   }),
@@ -5073,7 +5064,16 @@ export const ImageDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ImageDemoteParams = z.preprocess(processResponseBody, z.object({
+export const ImageDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  image: NameOrId,
+  }),
+  query: z.object({
+  project: NameOrId.optional(),
+  }),
+}))
+
+export const ImageDemoteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   image: NameOrId,
   }),
@@ -5082,7 +5082,7 @@ export const ImageDemoteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ImagePromoteParams = z.preprocess(processResponseBody, z.object({
+export const ImagePromoteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   image: NameOrId,
   }),
@@ -5091,7 +5091,7 @@ export const ImagePromoteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5102,7 +5102,7 @@ export const InstanceListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceCreateParams = z.preprocess(processResponseBody, z.object({
+export const InstanceCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5110,7 +5110,7 @@ export const InstanceCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceViewParams = z.preprocess(processResponseBody, z.object({
+export const InstanceViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5119,7 +5119,7 @@ export const InstanceViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceUpdateParams = z.preprocess(processResponseBody, z.object({
+export const InstanceUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5128,7 +5128,7 @@ export const InstanceUpdateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceDeleteParams = z.preprocess(processResponseBody, z.object({
+export const InstanceDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5137,19 +5137,7 @@ export const InstanceDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceAffinityGroupListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  instance: NameOrId,
-  }),
-  query: z.object({
-  limit: z.int().min(1).max(4294967295).nullable().optional(),
-  pageToken: z.string().nullable().optional(),
-  project: NameOrId.optional(),
-  sortBy: NameOrIdSortMode.optional(),
-  }),
-}))
-
-export const InstanceAntiAffinityGroupListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceAffinityGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5161,7 +5149,7 @@ export const InstanceAntiAffinityGroupListParams = z.preprocess(processResponseB
   }),
 }))
 
-export const InstanceDiskListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceAntiAffinityGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5173,7 +5161,19 @@ export const InstanceDiskListParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const InstanceDiskAttachParams = z.preprocess(processResponseBody, z.object({
+export const InstanceDiskListTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  instance: NameOrId,
+  }),
+  query: z.object({
+  limit: z.int().min(1).max(4294967295).nullable().optional(),
+  pageToken: z.string().nullable().optional(),
+  project: NameOrId.optional(),
+  sortBy: NameOrIdSortMode.optional(),
+  }),
+}))
+
+export const InstanceDiskAttachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5182,7 +5182,7 @@ export const InstanceDiskAttachParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const InstanceDiskDetachParams = z.preprocess(processResponseBody, z.object({
+export const InstanceDiskDetachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5191,7 +5191,7 @@ export const InstanceDiskDetachParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const InstanceExternalIpListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceExternalIpListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5200,7 +5200,7 @@ export const InstanceExternalIpListParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const InstanceEphemeralIpAttachParams = z.preprocess(processResponseBody, z.object({
+export const InstanceEphemeralIpAttachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5209,7 +5209,7 @@ export const InstanceEphemeralIpAttachParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const InstanceEphemeralIpDetachParams = z.preprocess(processResponseBody, z.object({
+export const InstanceEphemeralIpDetachTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5219,7 +5219,7 @@ export const InstanceEphemeralIpDetachParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const InstanceExternalSubnetListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceExternalSubnetListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5228,7 +5228,7 @@ export const InstanceExternalSubnetListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const InstanceMulticastGroupListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceMulticastGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5240,7 +5240,7 @@ export const InstanceMulticastGroupListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const InstanceMulticastGroupJoinParams = z.preprocess(processResponseBody, z.object({
+export const InstanceMulticastGroupJoinTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   multicastGroup: MulticastGroupIdentifier,
@@ -5250,7 +5250,7 @@ export const InstanceMulticastGroupJoinParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const InstanceMulticastGroupLeaveParams = z.preprocess(processResponseBody, z.object({
+export const InstanceMulticastGroupLeaveTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   multicastGroup: MulticastGroupIdentifier,
@@ -5260,7 +5260,7 @@ export const InstanceMulticastGroupLeaveParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const InstanceRebootParams = z.preprocess(processResponseBody, z.object({
+export const InstanceRebootTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5269,7 +5269,7 @@ export const InstanceRebootParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceSerialConsoleParams = z.preprocess(processResponseBody, z.object({
+export const InstanceSerialConsoleTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5281,7 +5281,7 @@ export const InstanceSerialConsoleParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const InstanceSerialConsoleStreamParams = z.preprocess(processResponseBody, z.object({
+export const InstanceSerialConsoleStreamTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5291,7 +5291,7 @@ export const InstanceSerialConsoleStreamParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const InstanceSshPublicKeyListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceSshPublicKeyListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5303,7 +5303,7 @@ export const InstanceSshPublicKeyListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const InstanceStartParams = z.preprocess(processResponseBody, z.object({
+export const InstanceStartTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5312,7 +5312,7 @@ export const InstanceStartParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InstanceStopParams = z.preprocess(processResponseBody, z.object({
+export const InstanceStopTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   instance: NameOrId,
   }),
@@ -5321,7 +5321,7 @@ export const InstanceStopParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const InternetGatewayIpAddressListParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpAddressListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5334,7 +5334,7 @@ export const InternetGatewayIpAddressListParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const InternetGatewayIpAddressCreateParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpAddressCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5344,7 +5344,7 @@ export const InternetGatewayIpAddressCreateParams = z.preprocess(processResponse
   }),
 }))
 
-export const InternetGatewayIpAddressDeleteParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpAddressDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   address: NameOrId,
   }),
@@ -5356,7 +5356,7 @@ export const InternetGatewayIpAddressDeleteParams = z.preprocess(processResponse
   }),
 }))
 
-export const InternetGatewayIpPoolListParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5369,7 +5369,7 @@ export const InternetGatewayIpPoolListParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const InternetGatewayIpPoolCreateParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpPoolCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5379,7 +5379,7 @@ export const InternetGatewayIpPoolCreateParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const InternetGatewayIpPoolDeleteParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayIpPoolDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -5391,7 +5391,7 @@ export const InternetGatewayIpPoolDeleteParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const InternetGatewayListParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5403,7 +5403,7 @@ export const InternetGatewayListParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const InternetGatewayCreateParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5412,7 +5412,7 @@ export const InternetGatewayCreateParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const InternetGatewayViewParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   gateway: NameOrId,
   }),
@@ -5422,7 +5422,7 @@ export const InternetGatewayViewParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const InternetGatewayDeleteParams = z.preprocess(processResponseBody, z.object({
+export const InternetGatewayDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   gateway: NameOrId,
   }),
@@ -5433,7 +5433,7 @@ export const InternetGatewayDeleteParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const IpPoolListParams = z.preprocess(processResponseBody, z.object({
+export const IpPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5445,7 +5445,7 @@ export const IpPoolListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const IpPoolViewParams = z.preprocess(processResponseBody, z.object({
+export const IpPoolViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -5453,7 +5453,7 @@ export const IpPoolViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const LoginLocalParams = z.preprocess(processResponseBody, z.object({
+export const LoginLocalTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   siloName: Name,
   }),
@@ -5461,21 +5461,21 @@ export const LoginLocalParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const LogoutParams = z.preprocess(processResponseBody, z.object({
+export const LogoutTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const CurrentUserViewParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const CurrentUserAccessTokenListParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserAccessTokenListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5485,7 +5485,7 @@ export const CurrentUserAccessTokenListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const CurrentUserAccessTokenDeleteParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserAccessTokenDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   tokenId: z.uuid(),
   }),
@@ -5493,7 +5493,7 @@ export const CurrentUserAccessTokenDeleteParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const CurrentUserGroupsParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserGroupsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5503,7 +5503,7 @@ export const CurrentUserGroupsParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const CurrentUserSshKeyListParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserSshKeyListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5513,22 +5513,14 @@ export const CurrentUserSshKeyListParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const CurrentUserSshKeyCreateParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserSshKeyCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const CurrentUserSshKeyViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  sshKey: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const CurrentUserSshKeyDeleteParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserSshKeyViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   sshKey: NameOrId,
   }),
@@ -5536,7 +5528,15 @@ export const CurrentUserSshKeyDeleteParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const SiloMetricParams = z.preprocess(processResponseBody, z.object({
+export const CurrentUserSshKeyDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  sshKey: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloMetricTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   metricName: SystemMetricName,
   }),
@@ -5550,7 +5550,7 @@ export const SiloMetricParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const MulticastGroupListParams = z.preprocess(processResponseBody, z.object({
+export const MulticastGroupListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5560,7 +5560,7 @@ export const MulticastGroupListParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const MulticastGroupViewParams = z.preprocess(processResponseBody, z.object({
+export const MulticastGroupViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   multicastGroup: MulticastGroupIdentifier,
   }),
@@ -5568,7 +5568,7 @@ export const MulticastGroupViewParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const MulticastGroupMemberListParams = z.preprocess(processResponseBody, z.object({
+export const MulticastGroupMemberListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   multicastGroup: MulticastGroupIdentifier,
   }),
@@ -5579,7 +5579,7 @@ export const MulticastGroupMemberListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const InstanceNetworkInterfaceListParams = z.preprocess(processResponseBody, z.object({
+export const InstanceNetworkInterfaceListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5591,7 +5591,7 @@ export const InstanceNetworkInterfaceListParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const InstanceNetworkInterfaceCreateParams = z.preprocess(processResponseBody, z.object({
+export const InstanceNetworkInterfaceCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5600,7 +5600,7 @@ export const InstanceNetworkInterfaceCreateParams = z.preprocess(processResponse
   }),
 }))
 
-export const InstanceNetworkInterfaceViewParams = z.preprocess(processResponseBody, z.object({
+export const InstanceNetworkInterfaceViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   interface: NameOrId,
   }),
@@ -5610,7 +5610,7 @@ export const InstanceNetworkInterfaceViewParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const InstanceNetworkInterfaceUpdateParams = z.preprocess(processResponseBody, z.object({
+export const InstanceNetworkInterfaceUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   interface: NameOrId,
   }),
@@ -5620,7 +5620,7 @@ export const InstanceNetworkInterfaceUpdateParams = z.preprocess(processResponse
   }),
 }))
 
-export const InstanceNetworkInterfaceDeleteParams = z.preprocess(processResponseBody, z.object({
+export const InstanceNetworkInterfaceDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   interface: NameOrId,
   }),
@@ -5630,28 +5630,28 @@ export const InstanceNetworkInterfaceDeleteParams = z.preprocess(processResponse
   }),
 }))
 
-export const PingParams = z.preprocess(processResponseBody, z.object({
+export const PingTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const PolicyViewParams = z.preprocess(processResponseBody, z.object({
+export const PolicyViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const PolicyUpdateParams = z.preprocess(processResponseBody, z.object({
+export const PolicyUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const ProjectListParams = z.preprocess(processResponseBody, z.object({
+export const ProjectListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5661,22 +5661,14 @@ export const ProjectListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ProjectCreateParams = z.preprocess(processResponseBody, z.object({
+export const ProjectCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const ProjectViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  project: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const ProjectUpdateParams = z.preprocess(processResponseBody, z.object({
+export const ProjectViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   project: NameOrId,
   }),
@@ -5684,7 +5676,7 @@ export const ProjectUpdateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ProjectDeleteParams = z.preprocess(processResponseBody, z.object({
+export const ProjectUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   project: NameOrId,
   }),
@@ -5692,7 +5684,7 @@ export const ProjectDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ProjectPolicyViewParams = z.preprocess(processResponseBody, z.object({
+export const ProjectDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   project: NameOrId,
   }),
@@ -5700,7 +5692,7 @@ export const ProjectPolicyViewParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const ProjectPolicyUpdateParams = z.preprocess(processResponseBody, z.object({
+export const ProjectPolicyViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   project: NameOrId,
   }),
@@ -5708,7 +5700,15 @@ export const ProjectPolicyUpdateParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const SnapshotListParams = z.preprocess(processResponseBody, z.object({
+export const ProjectPolicyUpdateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  project: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SnapshotListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5719,7 +5719,7 @@ export const SnapshotListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SnapshotCreateParams = z.preprocess(processResponseBody, z.object({
+export const SnapshotCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5727,7 +5727,7 @@ export const SnapshotCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SnapshotViewParams = z.preprocess(processResponseBody, z.object({
+export const SnapshotViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   snapshot: NameOrId,
   }),
@@ -5736,7 +5736,7 @@ export const SnapshotViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SnapshotDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SnapshotDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   snapshot: NameOrId,
   }),
@@ -5745,7 +5745,7 @@ export const SnapshotDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SubnetPoolListParams = z.preprocess(processResponseBody, z.object({
+export const SubnetPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5755,7 +5755,7 @@ export const SubnetPoolListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SubnetPoolViewParams = z.preprocess(processResponseBody, z.object({
+export const SubnetPoolViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -5763,7 +5763,7 @@ export const SubnetPoolViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const AuditLogListParams = z.preprocess(processResponseBody, z.object({
+export const AuditLogListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5775,14 +5775,14 @@ export const AuditLogListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const PhysicalDiskEnableAdoptionParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskEnableAdoptionTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const PhysicalDiskDisableAdoptionParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskDisableAdoptionTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   physicalDiskAdoptionReqId: z.uuid(),
   }),
@@ -5790,7 +5790,7 @@ export const PhysicalDiskDisableAdoptionParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const PhysicalDiskListAdoptionRequestsParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskListAdoptionRequestsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5800,7 +5800,7 @@ export const PhysicalDiskListAdoptionRequestsParams = z.preprocess(processRespon
   }),
 }))
 
-export const PhysicalDiskListParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5810,7 +5810,7 @@ export const PhysicalDiskListParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const PhysicalDiskViewParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   diskId: z.uuid(),
   }),
@@ -5818,7 +5818,7 @@ export const PhysicalDiskViewParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const PhysicalDiskListUnadoptedParams = z.preprocess(processResponseBody, z.object({
+export const PhysicalDiskListUnadoptedTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5827,7 +5827,7 @@ export const PhysicalDiskListUnadoptedParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const NetworkingSwitchPortLldpNeighborsParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortLldpNeighborsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   rackId: z.uuid(),
@@ -5840,7 +5840,7 @@ export const NetworkingSwitchPortLldpNeighborsParams = z.preprocess(processRespo
   }),
 }))
 
-export const RackListParams = z.preprocess(processResponseBody, z.object({
+export const RackListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5850,7 +5850,7 @@ export const RackListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const RackViewParams = z.preprocess(processResponseBody, z.object({
+export const RackViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   rackId: z.uuid(),
   }),
@@ -5858,7 +5858,7 @@ export const RackViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const RackMembershipStatusParams = z.preprocess(processResponseBody, z.object({
+export const RackMembershipStatusTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   rackId: z.uuid(),
   }),
@@ -5867,7 +5867,7 @@ export const RackMembershipStatusParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const RackMembershipAbortParams = z.preprocess(processResponseBody, z.object({
+export const RackMembershipAbortTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   rackId: z.uuid(),
   }),
@@ -5875,7 +5875,7 @@ export const RackMembershipAbortParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const RackMembershipAddSledsParams = z.preprocess(processResponseBody, z.object({
+export const RackMembershipAddSledsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   rackId: z.uuid(),
   }),
@@ -5883,7 +5883,7 @@ export const RackMembershipAddSledsParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const SledListParams = z.preprocess(processResponseBody, z.object({
+export const SledListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5893,7 +5893,7 @@ export const SledListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SledViewParams = z.preprocess(processResponseBody, z.object({
+export const SledViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   sledId: z.uuid(),
   }),
@@ -5901,18 +5901,7 @@ export const SledViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SledPhysicalDiskListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  sledId: z.uuid(),
-  }),
-  query: z.object({
-  limit: z.int().min(1).max(4294967295).nullable().optional(),
-  pageToken: z.string().nullable().optional(),
-  sortBy: IdSortMode.optional(),
-  }),
-}))
-
-export const SledInstanceListParams = z.preprocess(processResponseBody, z.object({
+export const SledPhysicalDiskListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   sledId: z.uuid(),
   }),
@@ -5923,7 +5912,18 @@ export const SledInstanceListParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const SledSetProvisionPolicyParams = z.preprocess(processResponseBody, z.object({
+export const SledInstanceListTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  sledId: z.uuid(),
+  }),
+  query: z.object({
+  limit: z.int().min(1).max(4294967295).nullable().optional(),
+  pageToken: z.string().nullable().optional(),
+  sortBy: IdSortMode.optional(),
+  }),
+}))
+
+export const SledSetProvisionPolicyTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   sledId: z.uuid(),
   }),
@@ -5931,7 +5931,7 @@ export const SledSetProvisionPolicyParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const SledListUninitializedParams = z.preprocess(processResponseBody, z.object({
+export const SledListUninitializedTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5940,7 +5940,7 @@ export const SledListUninitializedParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const NetworkingSwitchPortListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -5951,7 +5951,7 @@ export const NetworkingSwitchPortListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const NetworkingSwitchPortLldpConfigViewParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortLldpConfigViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   }),
@@ -5961,7 +5961,7 @@ export const NetworkingSwitchPortLldpConfigViewParams = z.preprocess(processResp
   }),
 }))
 
-export const NetworkingSwitchPortLldpConfigUpdateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortLldpConfigUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   }),
@@ -5971,7 +5971,7 @@ export const NetworkingSwitchPortLldpConfigUpdateParams = z.preprocess(processRe
   }),
 }))
 
-export const NetworkingSwitchPortApplySettingsParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortApplySettingsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   }),
@@ -5981,7 +5981,7 @@ export const NetworkingSwitchPortApplySettingsParams = z.preprocess(processRespo
   }),
 }))
 
-export const NetworkingSwitchPortClearSettingsParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortClearSettingsTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   }),
@@ -5991,7 +5991,7 @@ export const NetworkingSwitchPortClearSettingsParams = z.preprocess(processRespo
   }),
 }))
 
-export const NetworkingSwitchPortStatusParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortStatusTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: Name,
   }),
@@ -6001,7 +6001,7 @@ export const NetworkingSwitchPortStatusParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SwitchListParams = z.preprocess(processResponseBody, z.object({
+export const SwitchListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6011,7 +6011,7 @@ export const SwitchListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SwitchViewParams = z.preprocess(processResponseBody, z.object({
+export const SwitchViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   switchId: z.uuid(),
   }),
@@ -6019,7 +6019,7 @@ export const SwitchViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SiloIdentityProviderListParams = z.preprocess(processResponseBody, z.object({
+export const SiloIdentityProviderListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6030,7 +6030,7 @@ export const SiloIdentityProviderListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const LocalIdpUserCreateParams = z.preprocess(processResponseBody, z.object({
+export const LocalIdpUserCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6038,16 +6038,7 @@ export const LocalIdpUserCreateParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const LocalIdpUserDeleteParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  userId: z.uuid(),
-  }),
-  query: z.object({
-  silo: NameOrId,
-  }),
-}))
-
-export const LocalIdpUserSetPasswordParams = z.preprocess(processResponseBody, z.object({
+export const LocalIdpUserDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   userId: z.uuid(),
   }),
@@ -6056,7 +6047,16 @@ export const LocalIdpUserSetPasswordParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const SamlIdentityProviderCreateParams = z.preprocess(processResponseBody, z.object({
+export const LocalIdpUserSetPasswordTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  userId: z.uuid(),
+  }),
+  query: z.object({
+  silo: NameOrId,
+  }),
+}))
+
+export const SamlIdentityProviderCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6064,7 +6064,7 @@ export const SamlIdentityProviderCreateParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SamlIdentityProviderViewParams = z.preprocess(processResponseBody, z.object({
+export const SamlIdentityProviderViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   provider: NameOrId,
   }),
@@ -6073,7 +6073,7 @@ export const SamlIdentityProviderViewParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const SystemIpPoolListParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6086,22 +6086,14 @@ export const SystemIpPoolListParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const SystemIpPoolCreateParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemIpPoolViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  pool: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SystemIpPoolUpdateParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6109,7 +6101,7 @@ export const SystemIpPoolUpdateParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const SystemIpPoolDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6117,7 +6109,7 @@ export const SystemIpPoolDeleteParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const SystemIpPoolAssignParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6125,7 +6117,15 @@ export const SystemIpPoolAssignParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const SystemIpPoolRangeListParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolAssignTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  pool: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SystemIpPoolRangeListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6135,7 +6135,7 @@ export const SystemIpPoolRangeListParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const SystemIpPoolRangeAddParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolRangeAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6143,7 +6143,7 @@ export const SystemIpPoolRangeAddParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const SystemIpPoolRangeRemoveParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolRangeRemoveTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6151,7 +6151,7 @@ export const SystemIpPoolRangeRemoveParams = z.preprocess(processResponseBody, z
   }),
 }))
 
-export const SystemIpPoolSiloListParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolSiloListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6162,7 +6162,7 @@ export const SystemIpPoolSiloListParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const SystemIpPoolSiloLinkParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolSiloLinkTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6170,16 +6170,7 @@ export const SystemIpPoolSiloLinkParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const SystemIpPoolSiloUpdateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  pool: NameOrId,
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SystemIpPoolSiloUnlinkParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolSiloUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   silo: NameOrId,
@@ -6188,7 +6179,16 @@ export const SystemIpPoolSiloUnlinkParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const SystemIpPoolUtilizationViewParams = z.preprocess(processResponseBody, z.object({
+export const SystemIpPoolSiloUnlinkTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  pool: NameOrId,
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SystemIpPoolUtilizationViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6196,7 +6196,7 @@ export const SystemIpPoolUtilizationViewParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const SystemMetricParams = z.preprocess(processResponseBody, z.object({
+export const SystemMetricTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   metricName: SystemMetricName,
   }),
@@ -6210,7 +6210,7 @@ export const SystemMetricParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const NetworkingAddressLotListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAddressLotListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6220,22 +6220,14 @@ export const NetworkingAddressLotListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const NetworkingAddressLotCreateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAddressLotCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingAddressLotViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  addressLot: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const NetworkingAddressLotDeleteParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAddressLotViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   addressLot: NameOrId,
   }),
@@ -6243,7 +6235,15 @@ export const NetworkingAddressLotDeleteParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const NetworkingAddressLotBlockListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAddressLotDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  addressLot: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const NetworkingAddressLotBlockListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   addressLot: NameOrId,
   }),
@@ -6254,75 +6254,42 @@ export const NetworkingAddressLotBlockListParams = z.preprocess(processResponseB
   }),
 }))
 
-export const NetworkingAllowListViewParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAllowListViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingAllowListUpdateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingAllowListUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBfdDisableParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBfdDisableTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBfdEnableParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBfdEnableTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBfdStatusParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBfdStatusTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBgpConfigListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  limit: z.int().min(1).max(4294967295).nullable().optional(),
-  pageToken: z.string().nullable().optional(),
-  sortBy: NameOrIdSortMode.optional(),
-  }),
-}))
-
-export const NetworkingBgpConfigUpdateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  nameOrId: NameOrId,
-  }),
-}))
-
-export const NetworkingBgpConfigCreateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  }),
-}))
-
-export const NetworkingBgpConfigDeleteParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  nameOrId: NameOrId,
-  }),
-}))
-
-export const NetworkingBgpAnnounceSetListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpConfigListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6332,14 +6299,47 @@ export const NetworkingBgpAnnounceSetListParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const NetworkingBgpAnnounceSetUpdateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpConfigUpdateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  nameOrId: NameOrId,
+  }),
+}))
+
+export const NetworkingBgpConfigCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBgpAnnounceSetDeleteParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpConfigDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  nameOrId: NameOrId,
+  }),
+}))
+
+export const NetworkingBgpAnnounceSetListTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  limit: z.int().min(1).max(4294967295).nullable().optional(),
+  pageToken: z.string().nullable().optional(),
+  sortBy: NameOrIdSortMode.optional(),
+  }),
+}))
+
+export const NetworkingBgpAnnounceSetUpdateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  }),
+}))
+
+export const NetworkingBgpAnnounceSetDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   announceSet: NameOrId,
   }),
@@ -6347,7 +6347,7 @@ export const NetworkingBgpAnnounceSetDeleteParams = z.preprocess(processResponse
   }),
 }))
 
-export const NetworkingBgpAnnouncementListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpAnnouncementListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   announceSet: NameOrId,
   }),
@@ -6355,22 +6355,14 @@ export const NetworkingBgpAnnouncementListParams = z.preprocess(processResponseB
   }),
 }))
 
-export const NetworkingBgpExportedParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpExportedTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingBgpImportedParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  asn: z.int().min(0).max(4294967295),
-  }),
-}))
-
-export const NetworkingBgpMessageHistoryParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpImportedTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6378,28 +6370,36 @@ export const NetworkingBgpMessageHistoryParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const NetworkingBgpStatusParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingBgpMessageHistoryTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  asn: z.int().min(0).max(4294967295),
+  }),
+}))
+
+export const NetworkingBgpStatusTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingInboundIcmpViewParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingInboundIcmpViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingInboundIcmpUpdateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingInboundIcmpUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingLoopbackAddressListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingLoopbackAddressListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6409,14 +6409,14 @@ export const NetworkingLoopbackAddressListParams = z.preprocess(processResponseB
   }),
 }))
 
-export const NetworkingLoopbackAddressCreateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingLoopbackAddressCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingLoopbackAddressDeleteParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingLoopbackAddressDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   address: z.union([z.ipv4(), z.ipv6()]),
   rackId: z.uuid(),
@@ -6427,21 +6427,21 @@ export const NetworkingLoopbackAddressDeleteParams = z.preprocess(processRespons
   }),
 }))
 
-export const SystemNetworkingSettingsViewParams = z.preprocess(processResponseBody, z.object({
+export const SystemNetworkingSettingsViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemNetworkingSettingsUpdateParams = z.preprocess(processResponseBody, z.object({
+export const SystemNetworkingSettingsUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingSwitchPortSettingsListParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortSettingsListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6452,14 +6452,14 @@ export const NetworkingSwitchPortSettingsListParams = z.preprocess(processRespon
   }),
 }))
 
-export const NetworkingSwitchPortSettingsCreateParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortSettingsCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const NetworkingSwitchPortSettingsDeleteParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortSettingsDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6467,7 +6467,7 @@ export const NetworkingSwitchPortSettingsDeleteParams = z.preprocess(processResp
   }),
 }))
 
-export const NetworkingSwitchPortSettingsViewParams = z.preprocess(processResponseBody, z.object({
+export const NetworkingSwitchPortSettingsViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   port: NameOrId,
   }),
@@ -6475,29 +6475,21 @@ export const NetworkingSwitchPortSettingsViewParams = z.preprocess(processRespon
   }),
 }))
 
-export const SystemPolicyViewParams = z.preprocess(processResponseBody, z.object({
+export const SystemPolicyViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemPolicyUpdateParams = z.preprocess(processResponseBody, z.object({
+export const SystemPolicyUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const ScimTokenListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  }),
-  query: z.object({
-  silo: NameOrId,
-  }),
-}))
-
-export const ScimTokenCreateParams = z.preprocess(processResponseBody, z.object({
+export const ScimTokenListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6505,7 +6497,15 @@ export const ScimTokenCreateParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const ScimTokenViewParams = z.preprocess(processResponseBody, z.object({
+export const ScimTokenCreateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  }),
+  query: z.object({
+  silo: NameOrId,
+  }),
+}))
+
+export const ScimTokenViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   tokenId: z.uuid(),
   }),
@@ -6514,7 +6514,7 @@ export const ScimTokenViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const ScimTokenDeleteParams = z.preprocess(processResponseBody, z.object({
+export const ScimTokenDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   tokenId: z.uuid(),
   }),
@@ -6523,7 +6523,7 @@ export const ScimTokenDeleteParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const SystemQuotasListParams = z.preprocess(processResponseBody, z.object({
+export const SystemQuotasListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6533,7 +6533,7 @@ export const SystemQuotasListParams = z.preprocess(processResponseBody, z.object
   }),
 }))
 
-export const SiloListParams = z.preprocess(processResponseBody, z.object({
+export const SiloListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6543,22 +6543,14 @@ export const SiloListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SiloCreateParams = z.preprocess(processResponseBody, z.object({
+export const SiloCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SiloViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SiloDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SiloViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   silo: NameOrId,
   }),
@@ -6566,18 +6558,7 @@ export const SiloDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SiloIpPoolListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  silo: NameOrId,
-  }),
-  query: z.object({
-  limit: z.int().min(1).max(4294967295).nullable().optional(),
-  pageToken: z.string().nullable().optional(),
-  sortBy: NameOrIdSortMode.optional(),
-  }),
-}))
-
-export const SiloPolicyViewParams = z.preprocess(processResponseBody, z.object({
+export const SiloDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   silo: NameOrId,
   }),
@@ -6585,31 +6566,7 @@ export const SiloPolicyViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SiloPolicyUpdateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SiloQuotasViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SiloQuotasUpdateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SiloSubnetPoolListParams = z.preprocess(processResponseBody, z.object({
+export const SiloIpPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   silo: NameOrId,
   }),
@@ -6620,7 +6577,50 @@ export const SiloSubnetPoolListParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const SystemSubnetPoolListParams = z.preprocess(processResponseBody, z.object({
+export const SiloPolicyViewTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloPolicyUpdateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloQuotasViewTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloQuotasUpdateTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloSubnetPoolListTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  silo: NameOrId,
+  }),
+  query: z.object({
+  limit: z.int().min(1).max(4294967295).nullable().optional(),
+  pageToken: z.string().nullable().optional(),
+  sortBy: NameOrIdSortMode.optional(),
+  }),
+}))
+
+export const SystemSubnetPoolListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6630,22 +6630,14 @@ export const SystemSubnetPoolListParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const SystemSubnetPoolCreateParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemSubnetPoolViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  pool: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SystemSubnetPoolUpdateParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6653,7 +6645,7 @@ export const SystemSubnetPoolUpdateParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const SystemSubnetPoolDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6661,7 +6653,15 @@ export const SystemSubnetPoolDeleteParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const SystemSubnetPoolMemberListParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  pool: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SystemSubnetPoolMemberListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6671,7 +6671,7 @@ export const SystemSubnetPoolMemberListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SystemSubnetPoolMemberAddParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolMemberAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6679,7 +6679,7 @@ export const SystemSubnetPoolMemberAddParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const SystemSubnetPoolMemberRemoveParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolMemberRemoveTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6687,7 +6687,7 @@ export const SystemSubnetPoolMemberRemoveParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const SystemSubnetPoolSiloListParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolSiloListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6698,7 +6698,7 @@ export const SystemSubnetPoolSiloListParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const SystemSubnetPoolSiloLinkParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolSiloLinkTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6706,16 +6706,7 @@ export const SystemSubnetPoolSiloLinkParams = z.preprocess(processResponseBody, 
   }),
 }))
 
-export const SystemSubnetPoolSiloUpdateParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  pool: NameOrId,
-  silo: NameOrId,
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SystemSubnetPoolSiloUnlinkParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolSiloUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   silo: NameOrId,
@@ -6724,7 +6715,16 @@ export const SystemSubnetPoolSiloUnlinkParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SystemSubnetPoolUtilizationViewParams = z.preprocess(processResponseBody, z.object({
+export const SystemSubnetPoolSiloUnlinkTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  pool: NameOrId,
+  silo: NameOrId,
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SystemSubnetPoolUtilizationViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   pool: NameOrId,
   }),
@@ -6732,7 +6732,7 @@ export const SystemSubnetPoolUtilizationViewParams = z.preprocess(processRespons
   }),
 }))
 
-export const SupportBundleListParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6742,22 +6742,14 @@ export const SupportBundleListParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const SupportBundleCreateParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SupportBundleViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  bundleId: z.uuid(),
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SupportBundleUpdateParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   }),
@@ -6765,7 +6757,7 @@ export const SupportBundleUpdateParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const SupportBundleDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   }),
@@ -6773,7 +6765,7 @@ export const SupportBundleDeleteParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const SupportBundleDownloadParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   }),
@@ -6781,7 +6773,7 @@ export const SupportBundleDownloadParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const SupportBundleHeadParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleDownloadTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   }),
@@ -6789,16 +6781,15 @@ export const SupportBundleHeadParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const SupportBundleDownloadFileParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleHeadTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
-  file: z.string(),
   }),
   query: z.object({
   }),
 }))
 
-export const SupportBundleHeadFileParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleDownloadFileTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   file: z.string(),
@@ -6807,7 +6798,16 @@ export const SupportBundleHeadFileParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const SupportBundleIndexParams = z.preprocess(processResponseBody, z.object({
+export const SupportBundleHeadFileTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  bundleId: z.uuid(),
+  file: z.string(),
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SupportBundleIndexTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   bundleId: z.uuid(),
   }),
@@ -6815,14 +6815,14 @@ export const SupportBundleIndexParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const SystemTimeseriesQueryParams = z.preprocess(processResponseBody, z.object({
+export const SystemTimeseriesQueryTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemTimeseriesSchemaListParams = z.preprocess(processResponseBody, z.object({
+export const SystemTimeseriesSchemaListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6831,14 +6831,14 @@ export const SystemTimeseriesSchemaListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SystemUpdateRecoveryFinishParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateRecoveryFinishTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemUpdateRepositoryListParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateRepositoryListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6848,7 +6848,7 @@ export const SystemUpdateRepositoryListParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SystemUpdateRepositoryUploadParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateRepositoryUploadTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6856,7 +6856,7 @@ export const SystemUpdateRepositoryUploadParams = z.preprocess(processResponseBo
   }),
 }))
 
-export const SystemUpdateRepositoryViewParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateRepositoryViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   systemVersion: z.string().regex(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/),
   }),
@@ -6864,21 +6864,21 @@ export const SystemUpdateRepositoryViewParams = z.preprocess(processResponseBody
   }),
 }))
 
-export const SystemUpdateStatusParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateStatusTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const TargetReleaseUpdateParams = z.preprocess(processResponseBody, z.object({
+export const TargetReleaseUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemUpdateTrustRootListParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateTrustRootListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6888,22 +6888,14 @@ export const SystemUpdateTrustRootListParams = z.preprocess(processResponseBody,
   }),
 }))
 
-export const SystemUpdateTrustRootCreateParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateTrustRootCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const SystemUpdateTrustRootViewParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  trustRootId: z.uuid(),
-  }),
-  query: z.object({
-  }),
-}))
-
-export const SystemUpdateTrustRootDeleteParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateTrustRootViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   trustRootId: z.uuid(),
   }),
@@ -6911,7 +6903,15 @@ export const SystemUpdateTrustRootDeleteParams = z.preprocess(processResponseBod
   }),
 }))
 
-export const SiloUserListParams = z.preprocess(processResponseBody, z.object({
+export const SystemUpdateTrustRootDeleteTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  trustRootId: z.uuid(),
+  }),
+  query: z.object({
+  }),
+}))
+
+export const SiloUserListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6922,7 +6922,7 @@ export const SiloUserListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const SiloUserViewParams = z.preprocess(processResponseBody, z.object({
+export const SiloUserViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   userId: z.uuid(),
   }),
@@ -6931,7 +6931,7 @@ export const SiloUserViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const UserBuiltinListParams = z.preprocess(processResponseBody, z.object({
+export const UserBuiltinListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6941,7 +6941,7 @@ export const UserBuiltinListParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const UserBuiltinViewParams = z.preprocess(processResponseBody, z.object({
+export const UserBuiltinViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   user: NameOrId,
   }),
@@ -6949,7 +6949,7 @@ export const UserBuiltinViewParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const SiloUtilizationListParams = z.preprocess(processResponseBody, z.object({
+export const SiloUtilizationListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6959,7 +6959,7 @@ export const SiloUtilizationListParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const SiloUtilizationViewParams = z.preprocess(processResponseBody, z.object({
+export const SiloUtilizationViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   silo: NameOrId,
   }),
@@ -6967,7 +6967,7 @@ export const SiloUtilizationViewParams = z.preprocess(processResponseBody, z.obj
   }),
 }))
 
-export const TimeseriesQueryParams = z.preprocess(processResponseBody, z.object({
+export const TimeseriesQueryTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6975,7 +6975,7 @@ export const TimeseriesQueryParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const UserListParams = z.preprocess(processResponseBody, z.object({
+export const UserListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -6986,7 +6986,7 @@ export const UserListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const UserViewParams = z.preprocess(processResponseBody, z.object({
+export const UserViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   userId: z.uuid(),
   }),
@@ -6994,26 +6994,7 @@ export const UserViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const UserTokenListParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  userId: z.uuid(),
-  }),
-  query: z.object({
-  limit: z.int().min(1).max(4294967295).nullable().optional(),
-  pageToken: z.string().nullable().optional(),
-  sortBy: IdSortMode.optional(),
-  }),
-}))
-
-export const UserLogoutParams = z.preprocess(processResponseBody, z.object({
-  path: z.object({
-  userId: z.uuid(),
-  }),
-  query: z.object({
-  }),
-}))
-
-export const UserSessionListParams = z.preprocess(processResponseBody, z.object({
+export const UserTokenListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   userId: z.uuid(),
   }),
@@ -7024,14 +7005,33 @@ export const UserSessionListParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const UtilizationViewParams = z.preprocess(processResponseBody, z.object({
+export const UserLogoutTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  userId: z.uuid(),
+  }),
+  query: z.object({
+  }),
+}))
+
+export const UserSessionListTarget = z.preprocess(processResponseBody, z.object({
+  path: z.object({
+  userId: z.uuid(),
+  }),
+  query: z.object({
+  limit: z.int().min(1).max(4294967295).nullable().optional(),
+  pageToken: z.string().nullable().optional(),
+  sortBy: IdSortMode.optional(),
+  }),
+}))
+
+export const UtilizationViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const VpcFirewallRulesViewParams = z.preprocess(processResponseBody, z.object({
+export const VpcFirewallRulesViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7040,7 +7040,7 @@ export const VpcFirewallRulesViewParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const VpcFirewallRulesUpdateParams = z.preprocess(processResponseBody, z.object({
+export const VpcFirewallRulesUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7049,7 +7049,7 @@ export const VpcFirewallRulesUpdateParams = z.preprocess(processResponseBody, z.
   }),
 }))
 
-export const VpcRouterRouteListParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterRouteListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7062,7 +7062,7 @@ export const VpcRouterRouteListParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const VpcRouterRouteCreateParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterRouteCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7072,7 +7072,7 @@ export const VpcRouterRouteCreateParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const VpcRouterRouteViewParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterRouteViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   route: NameOrId,
   }),
@@ -7083,7 +7083,7 @@ export const VpcRouterRouteViewParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const VpcRouterRouteUpdateParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterRouteUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   route: NameOrId,
   }),
@@ -7094,7 +7094,7 @@ export const VpcRouterRouteUpdateParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const VpcRouterRouteDeleteParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterRouteDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   route: NameOrId,
   }),
@@ -7105,7 +7105,7 @@ export const VpcRouterRouteDeleteParams = z.preprocess(processResponseBody, z.ob
   }),
 }))
 
-export const VpcRouterListParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7117,7 +7117,7 @@ export const VpcRouterListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcRouterCreateParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7126,7 +7126,7 @@ export const VpcRouterCreateParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcRouterViewParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   router: NameOrId,
   }),
@@ -7136,7 +7136,7 @@ export const VpcRouterViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcRouterUpdateParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   router: NameOrId,
   }),
@@ -7146,7 +7146,7 @@ export const VpcRouterUpdateParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcRouterDeleteParams = z.preprocess(processResponseBody, z.object({
+export const VpcRouterDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   router: NameOrId,
   }),
@@ -7156,7 +7156,7 @@ export const VpcRouterDeleteParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcSubnetListParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7168,7 +7168,7 @@ export const VpcSubnetListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcSubnetCreateParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7177,7 +7177,7 @@ export const VpcSubnetCreateParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcSubnetViewParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   subnet: NameOrId,
   }),
@@ -7187,7 +7187,7 @@ export const VpcSubnetViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcSubnetUpdateParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   subnet: NameOrId,
   }),
@@ -7197,7 +7197,7 @@ export const VpcSubnetUpdateParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcSubnetDeleteParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   subnet: NameOrId,
   }),
@@ -7207,7 +7207,7 @@ export const VpcSubnetDeleteParams = z.preprocess(processResponseBody, z.object(
   }),
 }))
 
-export const VpcSubnetListNetworkInterfacesParams = z.preprocess(processResponseBody, z.object({
+export const VpcSubnetListNetworkInterfacesTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   subnet: NameOrId,
   }),
@@ -7220,7 +7220,7 @@ export const VpcSubnetListNetworkInterfacesParams = z.preprocess(processResponse
   }),
 }))
 
-export const VpcListParams = z.preprocess(processResponseBody, z.object({
+export const VpcListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7231,7 +7231,7 @@ export const VpcListParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcCreateParams = z.preprocess(processResponseBody, z.object({
+export const VpcCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7239,7 +7239,7 @@ export const VpcCreateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcViewParams = z.preprocess(processResponseBody, z.object({
+export const VpcViewTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   vpc: NameOrId,
   }),
@@ -7248,7 +7248,7 @@ export const VpcViewParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcUpdateParams = z.preprocess(processResponseBody, z.object({
+export const VpcUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   vpc: NameOrId,
   }),
@@ -7257,7 +7257,7 @@ export const VpcUpdateParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const VpcDeleteParams = z.preprocess(processResponseBody, z.object({
+export const VpcDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   vpc: NameOrId,
   }),
@@ -7266,14 +7266,14 @@ export const VpcDeleteParams = z.preprocess(processResponseBody, z.object({
   }),
 }))
 
-export const WebhookReceiverCreateParams = z.preprocess(processResponseBody, z.object({
+export const WebhookReceiverCreateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
   }),
 }))
 
-export const WebhookReceiverUpdateParams = z.preprocess(processResponseBody, z.object({
+export const WebhookReceiverUpdateTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   receiver: NameOrId,
   }),
@@ -7281,7 +7281,7 @@ export const WebhookReceiverUpdateParams = z.preprocess(processResponseBody, z.o
   }),
 }))
 
-export const WebhookSecretsListParams = z.preprocess(processResponseBody, z.object({
+export const WebhookSecretsListTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7289,7 +7289,7 @@ export const WebhookSecretsListParams = z.preprocess(processResponseBody, z.obje
   }),
 }))
 
-export const WebhookSecretsAddParams = z.preprocess(processResponseBody, z.object({
+export const WebhookSecretsAddTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   }),
   query: z.object({
@@ -7297,7 +7297,7 @@ export const WebhookSecretsAddParams = z.preprocess(processResponseBody, z.objec
   }),
 }))
 
-export const WebhookSecretsDeleteParams = z.preprocess(processResponseBody, z.object({
+export const WebhookSecretsDeleteTarget = z.preprocess(processResponseBody, z.object({
   path: z.object({
   secretId: z.uuid(),
   }),
