@@ -27,7 +27,7 @@ export async function generateTypeTests(
 
   w(`
     import { type z } from "zod";
-    import { assert, type Equals } from "tsafe"
+    import { assert, type Extends } from "tsafe"
     import type * as A from "./Api"
     import type * as V from "./validate"
   `);
@@ -36,7 +36,11 @@ export async function generateTypeTests(
     const schema = spec.components.schemas![name];
     if (!schema) continue;
 
-    w(`assert<Equals<A.${name}, z.infer<typeof V.${name}>>>();`);
+    // Check that the validator's output type is assignable to the API type.
+    // The two are not always equal: a field with a default is optional in the
+    // API type but required in z.infer. This check still passes if the
+    // validator is stricter than the API type.
+    w(`assert<Extends<z.infer<typeof V.${name}>, A.${name}>>();`);
   }
   await io.end();
 }

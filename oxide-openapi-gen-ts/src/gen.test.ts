@@ -77,3 +77,11 @@ test("msw-handlers.ts snapshot typechecks", () => {
   expect(output).toBe("");
   expect(status).toBe(0);
 });
+
+test("type-test.ts snapshot typechecks", () => {
+  const { status, output } = typecheck(
+    join(__dirname, "__snapshots__/type-test.ts"),
+  );
+  expect(output).toBe("");
+  expect(status).toBe(0);
+});
