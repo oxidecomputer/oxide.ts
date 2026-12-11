@@ -62,26 +62,15 @@ test("validate.ts", async () => {
   );
 });
 
-test("validate.ts snapshot typechecks", () => {
-  const { status, output } = typecheck(
-    join(__dirname, "__snapshots__/validate.ts"),
-  );
-  expect(output).toBe("");
-  expect(status).toBe(0);
-});
-
-test("msw-handlers.ts snapshot typechecks", () => {
-  const { status, output } = typecheck(
-    join(__dirname, "__snapshots__/msw-handlers.ts"),
-  );
-  expect(output).toBe("");
-  expect(status).toBe(0);
-});
-
-test("type-test.ts snapshot typechecks", () => {
-  const { status, output } = typecheck(
-    join(__dirname, "__snapshots__/type-test.ts"),
-  );
-  expect(output).toBe("");
-  expect(status).toBe(0);
-});
+// Each of these runs tsc, which takes several seconds on a CI runner
+test.each(["validate.ts", "msw-handlers.ts", "type-test.ts"])(
+  "%s snapshot typechecks",
+  { timeout: 30_000 },
+  (file) => {
+    const { status, output } = typecheck(
+      join(__dirname, "__snapshots__", file),
+    );
+    expect(output).toBe("");
+    expect(status).toBe(0);
+  },
+);

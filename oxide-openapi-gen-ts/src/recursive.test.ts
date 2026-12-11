@@ -170,7 +170,7 @@ afterAll(() => {
   rmSync(genDir, { recursive: true, force: true });
 });
 
-test("generated code typechecks", () => {
+test("generated code typechecks", { timeout: 30_000 }, () => {
   const { status, output } = typecheck(join(genDir, "validate.ts"));
   expect(output).toBe("");
   expect(status).toBe(0);
