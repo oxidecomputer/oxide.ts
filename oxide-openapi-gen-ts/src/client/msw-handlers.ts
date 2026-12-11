@@ -216,7 +216,7 @@ export async function generateMSWHandlers(
         : "null";
     const paramSchema =
       pathParams.length || queryParams.length
-        ? `schema.${snakeToPascal(op.opId)}Target`
+        ? `schema.params.${handler}`
         : "null";
 
     w(
