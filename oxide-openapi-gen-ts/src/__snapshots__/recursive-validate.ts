@@ -73,3 +73,5 @@ export const NodeMap: ZodType<Api.NodeMap> = z.preprocess(processResponseBody,z.
 export const Plain = z.preprocess(processResponseBody,z.object({"id": LargeInt,
 }))
 
+export const params = {
+}

@@ -12,7 +12,7 @@ import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { getSpecFilePath } from "./test-util";
+import { getSpecFilePath, typecheck } from "./test-util";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SPEC_FILE = getSpecFilePath(join(__dirname, "../../OMICRON_VERSION"));
@@ -60,4 +60,20 @@ test("validate.ts", async () => {
   await expect(read("validate.ts")).toMatchFileSnapshot(
     "./__snapshots__/validate.ts",
   );
+});
+
+test("validate.ts snapshot typechecks", () => {
+  const { status, output } = typecheck(
+    join(__dirname, "__snapshots__/validate.ts"),
+  );
+  expect(output).toBe("");
+  expect(status).toBe(0);
+});
+
+test("msw-handlers.ts snapshot typechecks", () => {
+  const { status, output } = typecheck(
+    join(__dirname, "__snapshots__/msw-handlers.ts"),
+  );
+  expect(output).toBe("");
+  expect(status).toBe(0);
 });

@@ -7,15 +7,11 @@
  */
 
 import { test, expect, beforeAll, afterAll } from "vitest";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { fileURLToPath } from "node:url";
 import { type OpenAPIV3 } from "openapi-types";
-import { generateTestValidators } from "./test-util";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
+import { generateTestValidators, typecheck } from "./test-util";
 
 /**
  * OpenAPI spec exercising every recursion shape we need to support, plus a
@@ -175,28 +171,9 @@ afterAll(() => {
 });
 
 test("generated code typechecks", () => {
-  // TypeScript 7 has no stable JS API, so run tsc itself
-  writeFileSync(
-    join(genDir, "tsconfig.json"),
-    JSON.stringify({
-      compilerOptions: {
-        strict: true,
-        noEmit: true,
-        skipLibCheck: true,
-        target: "es2022",
-        module: "esnext",
-        moduleResolution: "bundler",
-        lib: ["es2022", "dom", "dom.iterable"],
-        // the temp dir has no node_modules, so point bare imports at ours
-        paths: { "*": [join(__dirname, "../node_modules/*")] },
-      },
-      files: ["validate.ts"],
-    }),
-  );
-  const tsc = join(__dirname, "../node_modules/.bin/tsc");
-  const result = spawnSync(tsc, ["--project", genDir], { encoding: "utf8" });
-  expect(result.stdout + result.stderr).toBe("");
-  expect(result.status).toBe(0);
+  const { status, output } = typecheck(join(genDir, "validate.ts"));
+  expect(output).toBe("");
+  expect(status).toBe(0);
 });
 
 test("self-referencing type parses recursively", () => {

@@ -6,11 +6,57 @@
  * Copyright Oxide Computer Company
  */
 
-import { readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import {
+  readFileSync,
+  existsSync,
+  writeFileSync,
+  mkdtempSync,
+  rmSync,
+} from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
 import { type OpenAPIV3 } from "openapi-types";
 import { type ZodType } from "zod/v4";
 import { generate } from "./generate";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Typecheck a single file with strict settings.
+ */
+export function typecheck(file: string): {
+  status: number | null;
+  output: string;
+} {
+  const dir = mkdtempSync(join(tmpdir(), "typecheck-"));
+  try {
+    writeFileSync(
+      join(dir, "tsconfig.json"),
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          noEmit: true,
+          skipLibCheck: true,
+          target: "es2022",
+          module: "esnext",
+          moduleResolution: "bundler",
+          lib: ["es2022", "dom", "dom.iterable"],
+          // the file may live in a temp dir with no node_modules, so point
+          // bare imports at ours
+          paths: { "*": [join(__dirname, "../node_modules/*")] },
+        },
+        files: [file],
+      }),
+    );
+    const tsc = join(__dirname, "../node_modules/.bin/tsc");
+    const result = spawnSync(tsc, ["--project", dir], { encoding: "utf8" });
+    return { status: result.status, output: result.stdout + result.stderr };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 /** Generate and import validators in a temporary directory owned by the caller. */
 export async function generateTestValidators(

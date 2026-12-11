@@ -6,20 +6,23 @@
  * Copyright Oxide Computer Company
  */
 
-import { OpenAPIV3 } from "openapi-types";
+import type { OpenAPIV3 } from "openapi-types";
 import { initIO } from "../io";
 import { schemaToZod } from "../schema/zod";
 import {
   extractDoc,
   findCyclicSchemas,
   processParamName,
-  snakeToPascal,
+  snakeToCamel,
 } from "../util";
-import { docComment, getSchemaEdges, getSortedSchemas } from "./base";
+import {
+  docComment,
+  getOperations,
+  getSchemaEdges,
+  getSortedSchemas,
+} from "./base";
 import path from "node:path";
 import fs from "node:fs";
-
-const HttpMethods = OpenAPIV3.HttpMethods;
 
 export async function generateZodValidators(
   spec: OpenAPIV3.Document,
@@ -88,53 +91,33 @@ export async function generateZodValidators(
     w(")\n");
   }
 
-  for (const path in spec.paths) {
-    const handlers = spec.paths[path]!;
-    let method: keyof typeof HttpMethods;
-    for (method in HttpMethods) {
-      const conf = handlers[HttpMethods[method]];
-      if (!conf?.operationId) continue;
+  // Path and query param validators, one per operation that has any. They go
+  // in an object so their names can't collide with schema names.
+  w("export const params = {");
+  for (const op of getOperations(spec)) {
+    if (op.pathParams.length + op.queryParams.length === 0) continue;
 
-      const opName = snakeToPascal(conf.operationId);
-      const params = conf.parameters;
-      w(
-        `export const ${opName}Params = z.preprocess(processResponseBody, z.object({`,
-      );
-
-      w("  path: z.object({");
-      for (const param of params ?? []) {
-        if ("name" in param && param.schema && param.in === "path") {
-          if ("description" in param.schema || "title" in param.schema) {
-            docComment(extractDoc(param.schema), schemaNames, io);
-          }
-
-          w0(`  ${processParamName(param.name)}`);
-          w0(": ");
-          schemaToZod(param.schema, io);
-          w(",");
+    w(`${snakeToCamel(op.opId)}: z.preprocess(processResponseBody, z.object({`);
+    for (const [kind, params] of [
+      ["path", op.pathParams],
+      ["query", op.queryParams],
+    ] as const) {
+      w(`  ${kind}: z.object({`);
+      for (const param of params) {
+        if ("description" in param.schema || "title" in param.schema) {
+          docComment(extractDoc(param.schema), schemaNames, io);
         }
+        w0(`  ${processParamName(param.name)}: `);
+        schemaToZod(param.schema, io);
+        // path params are always required
+        if (!param.required) w0(".optional()");
+        w(",");
       }
       w("  }),");
-
-      w("  query: z.object({");
-      for (const param of params ?? []) {
-        if ("name" in param && param.schema && param.in === "query") {
-          if ("description" in param.schema || "title" in param.schema) {
-            docComment(extractDoc(param.schema), schemaNames, io);
-          }
-
-          w0(`  ${processParamName(param.name)}`);
-          w0(": ");
-          schemaToZod(param.schema, io);
-          if (!param.required) w0(".optional()");
-          w(",");
-        }
-      }
-      w("  }),");
-
-      w(`}))`);
-      w("");
     }
+    w("})),\n");
   }
+  w("}");
+
   await io.end();
 }
