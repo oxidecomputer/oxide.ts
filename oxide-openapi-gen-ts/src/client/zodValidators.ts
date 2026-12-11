@@ -109,7 +109,7 @@ export async function generateZodValidators(
         }
         w0(`  ${processParamName(param.name)}: `);
         schemaToZod(param.schema, io);
-        // path params are always required
+        // In OpenAPI, param.required is always true for path params
         if (!param.required) w0(".optional()");
         w(",");
       }
