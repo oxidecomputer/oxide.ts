@@ -8,7 +8,7 @@
 
 import type { OpenAPIV3 } from "openapi-types";
 import { initIO } from "../io";
-import { getSortedSchemas } from "./base";
+import { getSchemaEdges, getSortedSchemas } from "./base";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,22 +25,39 @@ export async function generateTypeTests(
 
   const schemaNames = getSortedSchemas(spec).filter((name) => name !== "Error");
 
+  // Whether a schema or one it references has a default. A property called
+  // "default" also matches '"default":', which only downgrades that schema to
+  // Extends.
+  const edges = getSchemaEdges(spec);
+  const hasDefault = (name: string, seen = new Set<string>()): boolean => {
+    if (seen.has(name)) return false;
+    seen.add(name);
+    return (
+      JSON.stringify(spec.components!.schemas![name]).includes('"default":') ||
+      (edges.get(name) ?? []).some((ref) => hasDefault(ref, seen))
+    );
+  };
+
   w(`
     import { type z } from "zod";
-    import { assert, type Extends } from "tsafe"
+    import { assert, type Equals, type Extends } from "tsafe"
     import type * as A from "./Api"
     import type * as V from "./validate"
   `);
 
-  for (const name of schemaNames) {
-    const schema = spec.components.schemas![name];
-    if (!schema) continue;
+  const inferred = (name: string) => `z.infer<typeof V.${name}>`;
+  for (const name of schemaNames.filter((name) => !hasDefault(name))) {
+    w(`assert<Equals<A.${name}, ${inferred(name)}>>();`);
+  }
 
-    // Check that the validator's output type is assignable to the API type.
-    // The two are not always equal: a field with a default is optional in the
-    // API type but required in z.infer. This check still passes if the
-    // validator is stricter than the API type.
-    w(`assert<Extends<z.infer<typeof V.${name}>, A.${name}>>();`);
+  w(`
+// Each of these schemas, or one it references, has a default. A field with a
+// default is optional in the API type but required in the validator's output
+// (z.infer) because Zod fills it in. Extends checks that the validator's
+// output is assignable to the API type. Unlike Equals, it still passes if
+// the validator is stricter than the API type.`);
+  for (const name of schemaNames.filter((name) => hasDefault(name))) {
+    w(`assert<Extends<${inferred(name)}, A.${name}>>();`);
   }
   await io.end();
 }
